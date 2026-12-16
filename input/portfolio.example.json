@@ -1,0 +1,21 @@
+{
+  "rules": {
+    "style": "Trung hạn theo sóng/ngành (có lướt sóng phụ)",
+    "max_stop_loss_pct": -7.0,
+    "max_single_weight_pct": 30.0
+  },
+  "cash_vnd": 0,
+  "margin_debt_vnd": 0,
+  "holdings": [
+    {
+      "ticker": "TPB",
+      "qty": 100,
+      "avg_price": 12300
+    }
+  ],
+  "watchlist": [
+    "SHB",
+    "VIB",
+    "VPB"
+  ]
+}

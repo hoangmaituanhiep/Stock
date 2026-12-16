@@ -1,0 +1,15 @@
+# Bảo mật & Dữ liệu cá nhân
+.env
+raw_mydgo.json
+raw_watchlist.json
+portfolio.json
+watchlist.txt
+report*.md
+
+# Môi trường Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.vscode/
+.idea/
