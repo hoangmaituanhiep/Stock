@@ -318,11 +318,15 @@ def build_report(portfolio_path: str = "input/portfolio.json") -> str:
     max_sl = float(os.getenv("MAX_STOP_LOSS_PCT", rules.get("max_stop_loss_pct", -7.0)))
     max_w = float(os.getenv("MAX_SINGLE_WEIGHT_PCT", rules.get("max_single_weight_pct", 30.0)))
     style_str = os.getenv("INVESTMENT_STYLE", rules.get("style", "Trung hạn"))
-    
+
     wl_from_txt = load_watchlist_txt("input/watchlist.txt")
     if wl_from_txt is not None:
         held_set = {h["ticker"] for h in pf["holdings"]}
         pf["watchlist"] = [t for t in wl_from_txt if t not in held_set]
+    elif os.getenv("WATCHLIST"):
+        held_set = {h["ticker"] for h in pf["holdings"]}
+        env_wl = [s.strip().upper() for s in os.getenv("WATCHLIST", "").split(",") if len(s.strip()) == 3]
+        pf["watchlist"] = [t for t in dict.fromkeys(env_wl) if t not in held_set]
 
     all_tickers = ["VNINDEX"] + list({h["ticker"] for h in pf["holdings"]} | set(pf.get("watchlist", [])))
     market = {}
