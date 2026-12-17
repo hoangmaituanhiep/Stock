@@ -13,3 +13,6 @@ __pycache__/
 venv/
 .vscode/
 .idea/
+
+.browser_profile/
+input/
